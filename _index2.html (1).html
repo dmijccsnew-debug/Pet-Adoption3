@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawHaven | Pet Adoption</title>
+  <meta name="description" content="Find your forever friend with PawHaven pet adoption.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{--green:#285c45;--light:#f5f8f2;--orange:#f4a261;--ink:#25352d}
+    *{scroll-behavior:smooth}
+    body{font-family:'Poppins',sans-serif;color:var(--ink);background:#fff}
+    .navbar{background:#c2eeac;box-shadow:0 3px 18px #173d2410}
+    .navbar-brand{font-weight:800;color:var(--green)!important;font-size:1.5rem}
+    .navbar-brand span{color:var(--orange)}
+    .nav-link{font-weight:500;color:#405248!important;margin:0 5px}
+    .nav-link:hover,.nav-link.active{color:var(--orange)!important}
+    .btn-paw{background:var(--green);color:#fff;border-radius:30px;padding:11px 23px;border:0;font-weight:600}
+    .btn-paw:hover{background:#1e4835;color:#fff}
+    .hero{background:var(--light);padding:75px 0}
+    .hero h1{font-size:clamp(2.3rem,5vw,4.4rem);font-weight:800;line-height:1.13;color:var(--green)}
+    .hero h1 span{color:var(--orange)}
+    .hero p{color:#63736a;max-width:520px;line-height:1.8}
+    .hero-img{height:430px;object-fit:cover;border-radius:45% 45% 18px 18px;width:100%;box-shadow:18px 18px 0 #e9b77c}
+    .section-pad{padding:75px 0}
+    .section-title{font-weight:800;color:var(--green)}
+    .section-sub{color:#718078}
+    .pet-card{border:0;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px #1c392014;transition:.25s;height:100%}
+    .pet-card:hover{transform:translateY(-6px);box-shadow:0 14px 34px #1c392022}
+    .pet-card img{height:220px;object-fit:cover}
+    .pet-card .card-body{padding:20px}
+    .pet-tag{background:#edf5ee;color:var(--green);border-radius:20px;padding:5px 11px;font-size:.75rem;font-weight:600}
+    .feature-icon{width:58px;height:58px;border-radius:17px;background:#edf5ee;color:var(--green);display:grid;place-items:center;font-size:1.55rem;margin-bottom:18px}
+    .about-box{background:var(--light);border-radius:25px;padding:35px}
+    .about-img{height:390px;width:100%;object-fit:cover;border-radius:22px}
+    .stat-card{background:#fff;border-radius:18px;padding:24px;text-align:center;box-shadow:0 7px 25px #1c392012}
+    .stat-card h3{font-size:2rem;color:var(--green);font-weight:800}
+    .contact-section{background:var(--light)}
+    footer{background:#1f4936;color:#eaf1eb;padding:35px 0}
+    footer a{color:#eaf1eb;text-decoration:none}
+    .carousel-item img{height:440px;object-fit:cover;filter:brightness(.72)}
+    .carousel-caption{bottom:25%;text-shadow:0 2px 10px #000}
+    .carousel-caption h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:800}
+    .form-control,.form-select{padding:12px;border-radius:12px;border:1px solid #dce5dc}
+    .toast-msg{display:none}
+    @media(max-width:767px){.hero{padding:45px 0}.hero-img{height:300px;margin-top:30px}.section-pad{padding:55px 0}.carousel-item img{height:330px}.carousel-caption{bottom:12%}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home"><i class="bi bi-paw-fill"></i> Paw<span>Haven</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pets">Our Pets</a></li>
+        <li class="nav-item"><a class="nav-link" href="#impact">Our Impact</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-paw" href="#pets">Adopt a Pet <i class="bi bi-arrow-right"></i></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="pet-tag"><i class="bi bi-heart-fill"></i> Give love. Get love.</span>
+        <h1 class="mt-4">A little friend can make a <span>big difference.</span></h1>
+        <p class="my-4">Every pet deserves a safe and loving home. Meet your new best friend and begin a beautiful journey together.</p>
+        <a href="#pets" class="btn btn-paw me-2">Meet Our Pets</a>
+        <a href="#about" class="btn btn-outline-success rounded-pill px-4 py-2">Learn More</a>
+        <div class="d-flex gap-4 mt-4">
+          <div><strong class="d-block fs-4 text-success">250+</strong><small class="text-secondary">Pets helped</small></div>
+          <div><strong class="d-block fs-4 text-success">180+</strong><small class="text-secondary">Happy homes</small></div>
+          <div><strong class="d-block fs-4 text-success">24/7</strong><small class="text-secondary">Care & support</small></div>
+        </div>
+      </div>
+      <div class="col-lg-6"><img class="hero-img" src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1600&q=85" alt="Happy golden dog outdoors"></div>
+    </div>
+  </div>
+</section>
+
+<section class="container-fluid px-0">
+  <div id="petSlides" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#petSlides" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#petSlides" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#petSlides" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1600&q=85" class="d-block w-100" alt="Dog"><div class="carousel-caption"><h2>Love has four paws.</h2><p>Make room in your heart and home.</p><a href="#pets" class="btn btn-light rounded-pill px-4">Find a friend</a></div></div>
+      <div class="carousel-item"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1600&q=85" class="d-block w-100" alt="Cat"><div class="carousel-caption"><h2>Small paws. Big love.</h2><p>Your new family member is waiting.</p><a href="#pets" class="btn btn-light rounded-pill px-4">Meet the pets</a></div></div>
+      <div class="carousel-item"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1600&q=85" class="d-block w-100" alt="Dog with owner"><div class="carousel-caption"><h2>Adopt. Don't shop.</h2><p>Give a rescued pet a second chance.</p><a href="#about" class="btn btn-light rounded-pill px-4">Our mission</a></div></div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#petSlides" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Previous</span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#petSlides" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Next</span></button>
+  </div>
+</section>
+
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6"><img class="about-img" src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=1000&q=85" alt="Volunteer caring for a dog"></div>
+      <div class="col-lg-6">
+        <span class="pet-tag">WHO WE ARE</span>
+        <h2 class="section-title display-6 mt-3">A second chance at a happy life</h2>
+        <p class="section-sub mt-3">PawHaven is a pet adoption community that connects rescued animals with caring families. We believe every animal deserves kindness, protection and a place to call home.</p>
+        <div class="row mt-4 g-3">
+          <div class="col-6"><div class="feature-icon"><i class="bi bi-heart"></i></div><h6 class="fw-bold">Rescue & Care</h6><p class="small text-secondary">We support pets with food, shelter and care.</p></div>
+          <div class="col-6"><div class="feature-icon"><i class="bi bi-house-heart"></i></div><h6 class="fw-bold">Loving Homes</h6><p class="small text-secondary">We help pets find safe forever homes.</p></div>
+        </div>
+        <a href="#contact" class="btn btn-paw mt-2">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pets" class="section-pad" style="background:#fff">
+  <div class="container">
+    <div class="text-center mb-4"><span class="pet-tag">MEET YOUR MATCH</span><h2 class="section-title display-6 mt-3">Pets waiting for a home</h2><p class="section-sub">Choose a lovely companion to welcome into your family.</p></div>
+    <div class="row align-items-center mb-4 g-3">
+      <div class="col-md-6"><input id="petSearch" class="form-control" type="search" placeholder="Search by pet name..."></div>
+      <div class="col-md-3"><select id="petFilter" class="form-select"><option value="all">All pets</option><option value="Dog">Dogs</option><option value="Cat">Cats</option></select></div>
+      <div class="col-md-3 text-md-end"><span class="text-secondary small" id="petCount">6 pets available</span></div>
+    </div>
+    <div class="row g-4" id="petList">
+      <div class="col-md-6 col-lg-4 pet-item" data-name="Mappy" data-type="Dog"><div class="card pet-card"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=85" alt="Buddy the golden dog"><div class="card-body"><div class="d-flex justify-content-between"><h5 class="fw-bold">Mappy</h5><span class="pet-tag">Dog</span></div><p class="text-secondary small"><i class="bi bi-geo-alt"></i> Jaffna · 2 years old</p><p class="small">Friendly, playful and loves outdoor walks.</p><button class="btn btn-paw w-100 adopt-btn" data-pet="Mappy">Meet Mappy</button></div></div></div>
+      <div class="col-md-6 col-lg-4 pet-item" data-name="Chinchu" data-type="Cat"><div class="card pet-card"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=85" alt="Luna the cat"><div class="card-body"><div class="d-flex justify-content-between"><h5 class="fw-bold">Chinchu</h5><span class="pet-tag">Cat</span></div><p class="text-secondary small"><i class="bi bi-geo-alt"></i> Jaffna · 1 year old</p><p class="small">A gentle kitten who enjoys quiet cuddles.</p><button class="btn btn-paw w-100 adopt-btn" data-pet="Chinchu">Meet Chinchu</button></div></div></div>
+      <div class="col-md-6 col-lg-4 pet-item" data-name="Aalan" data-type="Dog"><div class="card pet-card"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=85" alt="Max the dog"><div class="card-body"><div class="d-flex justify-content-between"><h5 class="fw-bold">Aalan</h5><span class="pet-tag">Dog</span></div><p class="text-secondary small"><i class="bi bi-geo-alt"></i> Chavakachcheri · 3 years old</p><p class="small">Smart and energetic, ready for adventures.</p><button class="btn btn-paw w-100 adopt-btn" data-pet="Aalan">Meet Aalan</button></div></div></div>
+      <div class="col-md-6 col-lg-4 pet-item" data-name="Maddy" data-type="Cat"><div class="card pet-card"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85" alt="Milo the cat"><div class="card-body"><div class="d-flex justify-content-between"><h5 class="fw-bold">Maddy</h5><span class="pet-tag">Cat</span></div><p class="text-secondary small"><i class="bi bi-geo-alt"></i> Jaffna · 8 months old</p><p class="small">Curious, sweet and full of personality.</p><button class="btn btn-paw w-100 adopt-btn" data-pet="Maddy">Meet Maddy</button></div></div></div>
+      <div class="col-md-6 col-lg-4 pet-item" data-name="Neelu" data-type="Dog"><div class="card pet-card"><img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=85" alt="Coco the dog"><div class="card-body"><div class="d-flex justify-content-between"><h5 class="fw-bold">Neelu</h5><span class="pet-tag">Dog</span></div><p class="text-secondary small"><i class="bi bi-geo-alt"></i> Point Pedro · 1 year old</p><p class="small">A happy little friend who loves people.</p><button class="btn btn-paw w-100 adopt-btn" data-pet="Neelu">Meet Neelu</button></div></div></div>
+      <div class="col-md-6 col-lg-4 pet-item" data-name="Nilon" data-type="Cat"><div class="card pet-card"><img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=800&q=85" alt="Bella the cat"><div class="card-body"><div class="d-flex justify-content-between"><h5 class="fw-bold">Nilon</h5><span class="pet-tag">Cat</span></div><p class="text-secondary small"><i class="bi bi-geo-alt"></i> Jaffna · 2 years old</p><p class="small">Calm and affectionate, loves sunny spots.</p><button class="btn btn-paw w-100 adopt-btn" data-pet="Nilon">Meet Nilon</button></div></div></div>
+    </div>
+    <p id="noPets" class="text-center text-secondary mt-4" style="display:none">No pets found. Try another search.</p>
+  </div>
+</section>
+
+<section id="impact" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5"><span class="pet-tag">MAKING A DIFFERENCE</span><h2 class="section-title display-6 mt-3">Our adoption impact</h2><p class="section-sub">A small look at the work our community does.</p></div>
+    <div class="row g-3 mb-5">
+      <div class="col-6 col-lg-3"><div class="stat-card"><h3>250+</h3><p class="mb-0 text-secondary">Pets rescued</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><h3>180+</h3><p class="mb-0 text-secondary">Pets adopted</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><h3>45+</h3><p class="mb-0 text-secondary">Volunteers</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card"><h3>12</h3><p class="mb-0 text-secondary">Community events</p></div></div>
+    </div>
+    <div class="row justify-content-center"><div class="col-lg-8"><div class="card border-0 shadow-sm p-3 p-md-4 rounded-4"><h5 class="fw-bold text-center text-success mb-3">Pets adopted each month</h5><canvas id="adoptionChart" aria-label="Bar chart showing sample monthly pet adoptions"></canvas><p class="small text-secondary text-center mt-3 mb-0">Sample demonstration data for this student project.</p></div></div></div>
+  </div>
+</section>
+
+<section class="section-pad contact-section" id="contact">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5"><span class="pet-tag">CONTACT US</span><h2 class="section-title display-6 mt-3">Let's find a home for every pet.</h2><p class="section-sub mt-3">Have a question about adoption or volunteering? Send us a message.</p>
+        <p><i class="bi bi-envelope-fill text-success me-2"></i>Aarabhikaran@pawhaven.example</p>
+        <p><i class="bi bi-telephone-fill text-success me-2"></i> +94 75 504 1654</p>
+        <p><i class="bi bi-geo-alt-fill text-success me-2"></i> Jaffna, Sri Lanka</p>
+      </div>
+      <div class="col-lg-7"><form id="contactForm" class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Your Name</label><input class="form-control" id="visitorName" required placeholder="Enter your name"></div>
+          <div class="col-md-6"><label class="form-label">Email Address</label><input class="form-control" id="visitorEmail" type="email" required placeholder="name@example.com"></div>
+          <div class="col-12"><label class="form-label">Subject</label><select class="form-select" id="subject"><option>Pet adoption</option><option>Volunteering</option><option>General question</option></select></div>
+          <div class="col-12"><label class="form-label">Message</label><textarea class="form-control" id="visitorMessage" rows="4" required placeholder="Write your message..."></textarea></div>
+          <div class="col-12"><button class="btn btn-paw" type="submit">Send Message <i class="bi bi-send"></i></button><p id="formFeedback" class="text-success small mt-3 mb-0" role="status"></p></div>
+        </div>
+      </form></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="container"><div class="row align-items-center g-3"><div class="col-md-6"><h4 class="fw-bold"><i class="bi bi-paw-fill"></i> PawHaven</h4><p class="small mb-0">Giving every paw a place to call home.</p></div><div class="col-md-6 text-md-end"><a href="#home" class="me-3">Home</a><a href="#pets" class="me-3">Pets</a><a href="#contact">Contact</a><div class="mt-3"><i class="bi bi-facebook me-3"></i><i class="bi bi-instagram me-3"></i><i class="bi bi-youtube"></i></div></div></div><hr class="border-light opacity-25"><p class="small text-center mb-0">© 2026 PawHaven. Student project demonstration.</p></div></footer>
+
+<div class="modal fade" id="adoptModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 rounded-4"><div class="modal-header border-0"><h5 class="modal-title fw-bold text-success">Interested in adopting?</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p id="modalPetText">Tell us about the pet you like.</p><p class="small text-secondary">This is a demo website. Please use the contact form to send an enquiry in a real adoption process.</p><a href="#contact" class="btn btn-paw" data-bs-dismiss="modal">Go to contact form</a></div></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // JavaScript: search and filter the pet cards
+  const searchBox = document.getElementById('petSearch');
+  const filterBox = document.getElementById('petFilter');
+  const petCards = [...document.querySelectorAll('.pet-item')];
+
+  function filterPets() {
+    const term = searchBox.value.toLowerCase().trim();
+    const type = filterBox.value;
+    let visible = 0;
+    petCards.forEach(card => {
+      const name = card.dataset.name.toLowerCase();
+      const matches = name.includes(term) && (type === 'all' || card.dataset.type === type);
+      card.style.display = matches ? '' : 'none';
+      if (matches) visible++;
+    });
+    document.getElementById('petCount').textContent = `${visible} pet${visible === 1 ? '' : 's'} found`;
+    document.getElementById('noPets').style.display = visible ? 'none' : 'block';
+  }
+  searchBox.addEventListener('input', filterPets);
+  filterBox.addEventListener('change', filterPets);
+
+  // JavaScript: open a Bootstrap modal for the selected pet
+  const adoptModal = new bootstrap.Modal(document.getElementById('adoptModal'));
+  document.querySelectorAll('.adopt-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      document.getElementById('modalPetText').textContent = `You selected ${button.dataset.pet}! Thank you for considering adoption.`;
+      adoptModal.show();
+    });
+  });
+
+  // JavaScript: simple front-end form validation and feedback (no data is sent)
+  document.getElementById('contactForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const name = document.getElementById('visitorName').value.trim();
+    document.getElementById('formFeedback').textContent =
+      `Thank you, ${name}! Your demo message has been checked. No information was sent to a server.`;
+    event.target.reset();
+  });
+
+  // Chart.js: sample adoption statistics
+  new Chart(document.getElementById('adoptionChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      datasets: [{
+        label: 'Pets adopted',
+        data: [12, 18, 14, 22, 19, 28],
+        backgroundColor: ['#9bbda5', '#6f9d7c', '#f4b477', '#82a98d', '#e8a36a', '#477b5a'],
+        borderRadius: 8,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 5 } } }
+    }
+  });
+</script>
+</body>
+</html>
